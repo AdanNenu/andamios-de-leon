@@ -10,6 +10,7 @@ import iconWhats2 from '../assets/wa2.png';
 import iconGmail from '../assets/gmail.png'; 
 import iconShare from '../assets/compartir.png'; 
 import iconReportModal from '../assets/informesModal.png'; 
+import iconInstagram from '../assets/instagram.png'; 
 
 
 
@@ -57,6 +58,7 @@ const mensajeWhats = encodeURIComponent("Buenas tardes, gracias por comunicarte 
 const mensajeWhats2 = encodeURIComponent("Buenas tardes, gracias por comunicarte a\n*Andamios de León Sucursal Manzanares.* \n¿En qué te podemos ayudar?");
 const mensajeCompartir = encodeURIComponent("Le damos altura a sus proyectos.");
 const mensajeGmail = encodeURIComponent("Me interesa rentar sus servicios.");
+const instagramUser = "andamiosde";
 
 // Cargar imágenes sin que truene si no existen
 let iconRewind, iconPlay, iconPause, iconForward, iconMute, iconVol, iconMenu;
@@ -239,6 +241,49 @@ const Botones = ({cambiarComponente, onPlayPause, onRewind, onForward, onToggleM
 		window.open(gmailURL, "_blank");
 	  }
 	};
+	
+const abrirInstagram = () => {
+  const ua = navigator.userAgent || navigator.vendor || window.opera;
+  const instagramURL = `https://www.instagram.com/${instagramUser}/`;
+
+  let abierto = false; // bandera para saber si ya se abrió algo
+
+  if (/android/i.test(ua)) {
+    // 1. Intentar Instagram normal
+    window.location.href = `intent://instagram.com/_u/${instagramUser}/#Intent;package=com.instagram.android;scheme=https;end`;
+
+    setTimeout(() => {
+      if (!abierto) {
+        abierto = true;
+        // 2. Intentar Instagram Lite
+        window.location.href = `intent://instagram.com/_u/${instagramUser}/#Intent;package=com.instagram.lite;scheme=https;end`;
+      }
+    }, 700);
+
+    setTimeout(() => {
+      if (!abierto) {
+        abierto = true;
+        // 3. Fallback al navegador
+        window.location.href = instagramURL;
+      }
+    }, 1400);
+
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    // iOS solo tiene la app normal
+    window.location.href = `instagram://user?username=${instagramUser}`;
+
+    setTimeout(() => {
+      if (!abierto) {
+        abierto = true;
+        window.location.href = instagramURL;
+      }
+    }, 800);
+
+  } else {
+    // PC u otros → navegador
+    window.open(instagramURL, "_blank");
+  }
+};
 
 
   const abrirMiWhatsApp = () => {
@@ -710,6 +755,8 @@ return (
             {iconurl8 && <button onClick={() => abrirURL8()}><img src={iconurl8} alt="URL 8" /></button>}
             {iconurl9 && <button onClick={() => abrirURL9()}><img src={iconurl9} alt="URL 9" /></button>}
             {iconurl10 && <button onClick={() => abrirURL10()}><img src={iconurl10} alt="URL 10" /></button>}
+
+	       {iconInstagram && <button onClick={abrirInstagram}><img src={iconInstagram} alt="instagram" /></button>}
 
             {/*{iconCalendy && <button onClick={abrirCalendy}><img src={iconCalendy} alt="Calendly" /></button>}*/}
             {iconGmail && <button onClick={abrirGmail}><img src={iconGmail} alt="Gmail" /></button>}

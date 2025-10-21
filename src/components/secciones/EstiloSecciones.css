@@ -96,7 +96,7 @@
     align-items: center;
     gap: 2rem;
     padding: 1.5rem;
-    background-color: #fff; /* opcional para mejor separación visual */
+    background-color: #fff9e6; /* Mantiene el fondo amarillo industrial */
     border-radius: 0.5rem;   /* opcional */
   }
 
@@ -131,6 +131,8 @@
     align-items: flex-start;
     gap: 1.5rem;
     padding: 1rem;
+	background-color: #fff9e6; /* Mantiene el fondo amarillo industrial */
+
   }
 
   .imagen {
@@ -172,6 +174,8 @@
     align-items: center;
     padding: 1rem;
     gap: 1rem;
+	    background-color: #fff9e6; /* Mantiene el fondo amarillo industrial */
+
   }
 
   .imagen {
@@ -216,6 +220,8 @@
     align-items: flex-start; /* Este cambio es clave */
     gap: 2rem;
     padding: 1.5rem;
+	    background-color: #fff9e6; /* Mantiene el fondo amarillo industrial */
+
   }
 
   .imagen {

@@ -7,16 +7,22 @@ import { useEffect } from "react";
 // Datos de productos separados arriba
 const productos = [
   {
-    titulo: 'Andamio Especial',
-    descripcion: 'Descripción del producto especial. Descripción del producto especial. Descripción del producto especial.',
-    imagen: '/seccionA/1.jpg',
-    mensajeWhatsapp: 'Hola, me interesa el modelo *Andamio Especial.*\n¿Podrías darme más información?'
+	titulo: 'Andamio para Cimbra Completo',
+	descripcion: 'Sistema de cimbra listo para uso: marcos con crucetas, gatos/cabezales ajustables y vigas portantes. Para losas y vigas; armado y nivelación rápidos. Disponible en varias alturas y claros.',
+	imagen: '/seccionB/1.png',
+	mensajeWhatsapp: 'Hola, me interesa el Andamio para Cimbra Completo.\n¿Podrías darme más información?'
   },
   {
-    titulo: 'Andamio Industrial',
-    descripcion: 'Ideal para trabajos pesados en construcción.',
-    imagen: '/seccionA/2.jpg',
-    mensajeWhatsapp: 'Hola, me interesa el modelo *Andamio Industrial.*\n¿Podrías darme más información?'
+	titulo: 'Andamio para Cimbra',
+	descripcion: 'Marco para cimbra 1.50 mts x 1.22 mts con crucetas en X. Ideal para apuntalar losas y vigas; compatible con gatos/cabezales y vigas portantes.',
+	imagen: '/seccionB/2.png',
+	mensajeWhatsapp: 'Hola, me interesa el Andamio para Cimbra (1.50 mts x 1.22 mts).\n¿Podrías darme más información?'
+  },
+  {
+	titulo: 'Andamio para Cimbra',
+	descripcion: 'Marco para cimbra 2.00 mts x 1.22 mts con crucetas en X. Ideal para apuntalamiento de losas y vigas; compatible con gatos, cabezales y vigas portantes.',
+	imagen: '/seccionB/3.png',
+	mensajeWhatsapp: 'Hola, me interesa el Andamio para Cimbra (2.00 mts x 1.22 mts).\n¿Podrías darme más información?'
   }
 ];
 
